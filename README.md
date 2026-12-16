@@ -1,129 +1,280 @@
-# Actividad 5 - Diseño Web II
+# TaskFlow AI - Actividad 5
 
-## Lista de tareas e integración de inteligencia artificial local con Ollama
+## Datos del estudiante
 
-### 1. Descripción del proyecto
+- Estudiante: Joel Alexander Salazar Cespedes
+- Materia: Diseño Web II
+- Actividad: Integración de IA local con Ollama en un proyecto Vue
+- Docente: Ing. Jared López L
+- Gestión: 2026
 
-Aplicación web desarrollada con Vue 3 que permite gestionar tareas y conversar con un modelo de inteligencia artificial ejecutado localmente mediante Ollama.
+## 1. Descripción del proyecto base
 
-El proyecto parte de Todo-List Vue 3 + Composition API y fue modificado para incorporar un asistente de IA, mejorar su diseño visual y adaptar su funcionamiento al español.
+Se seleccionó la opción A de la actividad: Lista de tareas
+desarrollada con Vue 3 y Composition API.
 
-### 2. Repositorios
-
-**Proyecto original:**
+Repositorio original:
 https://github.com/mukhlisakhusanboyeva/Todo-List
 
-**Repositorio personal:**
-https://github.com/joelcespedes2009-sys/actividad5-disenoweb2-Salazar
+El proyecto original permite crear, editar, completar y eliminar
+tareas, utilizando localStorage para conservar la información.
 
-### 3. Tecnologías utilizadas
+La aplicación fue modificada y personalizada con el nombre
+TaskFlow AI, incorporando un asistente de inteligencia artificial
+local orientado a la organización y productividad.
+
+## 2. Tecnologías utilizadas
 
 - Vue 3 y Composition API.
-- JavaScript.
-- CSS3.
 - Vite.
-- LocalStorage.
-- Ollama y su API nativa.
+- JavaScript.
+- HTML5 y CSS3.
+- Node.js 18.20.4.
+- npm 9.2.0.
+- Ollama 0.40.22.
+- Nginx.
+- MiniOS Linux.
+- Git y GitHub.
 
-### 4. Modelo de inteligencia artificial
+## 3. Modelo de inteligencia artificial
 
-Modelo utilizado: `qwen3.5:0.8b`
+Modelo utilizado: qwen3.5:0.8b
+Tamaño descargado: 1.3 GB.
 
-Para descargarlo:
+Se seleccionó este modelo por su tamaño reducido y su capacidad
+para funcionar localmente utilizando los recursos disponibles
+en la máquina virtual, sin depender de servicios de IA en la nube.
+
+Comando para descargar el modelo:
 
 ```bash
 ollama pull qwen3.5:0.8b
 ```
 
-Para iniciar Ollama:
+Comando para probar el modelo:
 
 ```bash
-ollama serve
+ollama run qwen3.5:0.8b
 ```
 
-Ollama utiliza el puerto `11434`.
+## 4. Instalación y ejecución
 
-### 5. Instalación y ejecución
-
-Clonar el repositorio:
+### 4.1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/joelcespedes2009-sys/actividad5-disenoweb2-Salazar.git
 cd actividad5-disenoweb2-Salazar
 ```
 
-Instalar dependencias:
+### 4.2. Instalar Ollama en Linux
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+### 4.3. Descargar el modelo
+
+```bash
+ollama pull qwen3.5:0.8b
+```
+
+### 4.4. Iniciar Ollama
+
+```bash
+ollama serve
+```
+
+Si Ollama ya está configurado como servicio del sistema,
+no es necesario ejecutar nuevamente ollama serve.
+
+Para verificar el servicio:
+
+```bash
+systemctl is-active ollama
+```
+
+La API local está disponible en:
+
+http://localhost:11434
+
+### 4.5. Instalar las dependencias del proyecto
 
 ```bash
 npm install
 ```
 
-Iniciar Vue:
+### 4.6. Ejecutar el proyecto Vue
 
 ```bash
 npm run dev
 ```
 
-Generar la versión de producción:
+Abrir la dirección indicada por Vite en el navegador.
+Normalmente:
+
+http://localhost:5173
+
+### 4.7. Generar la versión de producción
 
 ```bash
 npm run build
 ```
 
-### 6. Integración con Ollama
+Los archivos compilados se generan en la carpeta dist.
 
-La aplicación utiliza `fetch()` para comunicarse con la API nativa de Ollama mediante el endpoint `/api/chat`.
+## 5. Integración de inteligencia artificial
 
-La integración utiliza el modelo `qwen3.5:0.8b` y permite:
+La integración se realizó modificando el componente src/App.vue.
 
-- Enviar preguntas al asistente.
-- Recibir respuestas del modelo local.
-- Mostrar un indicador de generación de respuesta.
-- Mantener el historial de conversación durante la sesión.
-- Limpiar el chat.
-- Mostrar mensajes de error cuando no se puede establecer la conexión.
+Se incorporó un asistente conversacional que permite enviar
+preguntas y recibir respuestas generadas por el modelo local.
 
-Para las pruebas en el laboratorio se configuró el servidor Ollama en `172.25.4.241:11434` y la aplicación web en:
+La comunicación se realiza mediante fetch, utilizando una
+petición HTTP POST al endpoint nativo de Ollama:
 
-`http://172.25.4.241:8080/actividad5/`
+/api/chat
 
-Esta dirección corresponde al entorno de laboratorio y puede cambiar según la red.
+El servidor de Vite utiliza un proxy configurado en
+vite.config.js que dirige las solicitudes hacia:
 
-### 7. Funcionalidades de las tareas
+http://127.0.0.1:11434
 
-- Crear tareas.
-- Eliminar tareas.
-- Marcar tareas como completadas.
-- Organizar tareas por categorías.
-- Guardar información mediante LocalStorage.
+La integración no utiliza servicios externos de inteligencia
+artificial ni requiere claves de API.
 
-### 8. Mejoras realizadas
+Se implementaron los siguientes estados y funcionalidades:
 
-- Interfaz traducida al español.
-- Integración de inteligencia artificial local.
-- Diseño visual oscuro y moderno.
-- Adaptación a diferentes tamaños de pantalla.
-- Indicadores de carga y manejo de errores.
-- Publicación mediante Nginx.
+- Envío de preguntas al modelo local.
+- Visualización de respuestas.
+- Indicador de carga durante la generación.
+- Manejo de errores de comunicación.
+- Control del tiempo de espera.
+- Historial de mensajes durante la sesión.
+- Botón para limpiar la conversación.
+- Preguntas rápidas relacionadas con la productividad.
+- Desplazamiento automático de la conversación.
 
-### 9. Dificultades y soluciones
+## 6. Modificaciones visuales y experiencia de usuario
 
-Durante el desarrollo se presentó un problema de validación de certificados SSL al descargar dependencias desde npm.
+Se rediseñó la interfaz original para integrar el asistente
+de inteligencia artificial de manera coherente.
 
-También fue necesario configurar Ollama para aceptar conexiones desde otros equipos de la red del laboratorio, ya que inicialmente solo aceptaba conexiones locales.
+Las principales modificaciones fueron:
 
-Se modificó la configuración del servicio, se autorizó el origen de la aplicación y se actualizó la dirección utilizada por el chat.
+- Identidad visual personalizada TaskFlow AI.
+- Logotipo propio en formato SVG.
+- Dashboard de productividad.
+- Modo oscuro y modo claro.
+- Conservación de la preferencia del tema.
+- Diseño adaptable a diferentes tamaños de pantalla.
+- Contadores de tareas totales, pendientes y completadas.
+- Barra de progreso.
+- Filtros de tareas.
+- Identificación visual de categorías.
+- Interfaz de chat integrada.
+- Indicadores visuales de carga y mensajes de error.
+- Interfaz en español.
 
-Finalmente, se comprobó el funcionamiento desde otra computadora de la red.
+Se conservaron las funcionalidades originales de gestión
+de tareas y almacenamiento mediante localStorage.
 
-### 10. Relación con el ODS 8
+## 7. Dificultades encontradas y soluciones
 
-Este proyecto se relaciona con el Objetivo de Desarrollo Sostenible 8: Trabajo decente y crecimiento económico.
+### Rendimiento del modelo local
 
-El uso de herramientas de desarrollo web e inteligencia artificial local fortalece las habilidades tecnológicas, fomenta el aprendizaje práctico y permite explorar soluciones digitales que pueden contribuir a la productividad y al desarrollo de nuevas oportunidades laborales.
+La máquina virtual dispone de recursos limitados.
+Se seleccionó un modelo ligero y se configuraron límites
+de contexto y generación para reducir el consumo de memoria
+y el tiempo de respuesta.
 
-### 11. Autor
+### Comunicación entre Vue y Ollama
 
-Proyecto académico de Diseño Web II.
+Se configuró un proxy en Vite para dirigir las peticiones
+de la aplicación hacia la API local de Ollama.
 
-Desarrollado con Vue 3 y Ollama.
+### Publicación mediante Nginx
+
+Se compiló el proyecto y se configuró Nginx para servir
+los archivos estáticos y redirigir las solicitudes de IA
+hacia Ollama.
+
+Se ajustaron las cabeceras del proxy para solucionar
+problemas de acceso a la API.
+
+### Conectividad de la máquina virtual
+
+Se configuró el adaptador de red de VirtualBox en modo
+puente para permitir el acceso desde otros equipos
+conectados a la misma red local, cuando la red lo permite.
+
+## 8. Publicación adicional mediante Nginx
+
+Como mejora adicional, el proyecto fue publicado utilizando
+Nginx en el puerto 8080.
+
+La arquitectura implementada es:
+
+Navegador -> Nginx -> Aplicación Vue
+Navegador -> Nginx -> API de Ollama
+
+Nginx y Ollama fueron configurados para iniciarse
+automáticamente con el sistema operativo.
+
+Para verificar ambos servicios:
+
+```bash
+systemctl is-active nginx ollama
+```
+
+Para consultar la dirección IP de la máquina virtual:
+
+```bash
+ip -4 addr show eth0
+```
+
+Desde otro equipo de la misma red, utilizar:
+
+http://IP-DE-LA-MAQUINA:8080
+
+La dirección IP puede cambiar dependiendo de la red utilizada.
+
+Esta publicación está destinada a demostraciones en una red
+local de confianza, no a una exposición pública en Internet.
+
+## 9. Eje transversal
+
+Tecnologías emergentes y adaptabilidad digital.
+
+El desarrollo de TaskFlow AI permitió aplicar conocimientos
+de programación web, inteligencia artificial local,
+integración de APIs, administración de servicios Linux
+y resolución de problemas tecnológicos.
+
+## 10. Relación con el ODS 8
+
+Trabajo decente y crecimiento económico.
+
+TaskFlow AI contribuye al ODS 8 mediante la integración
+de inteligencia artificial local como herramienta de apoyo
+a la organización de actividades y la productividad.
+
+El uso de Ollama reduce la dependencia de servicios de IA
+en la nube y sus costos asociados, facilitando el acceso
+a estas tecnologías para estudiantes, trabajadores y pequeños
+emprendimientos.
+
+Asimismo, el desarrollo del proyecto fortalece competencias
+digitales relacionadas con tecnologías emergentes,
+programación web e integración de modelos de lenguaje,
+contribuyendo a mejorar las oportunidades de empleabilidad
+y crecimiento profesional.
+
+## 11. Repositorio del proyecto
+
+https://github.com/joelcespedes2009-sys/actividad5-disenoweb2-Salazar
+
+## Autor
+
+Joel Alexander Salazar Cespedes
+
+Actividad 5 - Diseño Web II - 2026.
